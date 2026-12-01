@@ -1,0 +1,32 @@
+/* Section 4 — the classic menu card on calm green */
+.menu-section { color: var(--ink); background:
+  radial-gradient(ellipse 52% 58% at 50% 48%, rgba(250,247,240,.92), rgba(250,247,240,.6) 50%, rgba(244,239,230,0) 80%),
+  url(/assets/pat-olive.svg) 0 0 / 220px, #f4efe6; }
+.menu-section .eyebrow { color: var(--oak-text); }
+.menu-section .section-title em { color: var(--green-2); }
+/* shared row */
+.mrow { padding: 13px 0; }
+.mrow__top { display: flex; align-items: baseline; gap: 8px; }
+.mrow__name { font-family: var(--serif); font-size: 20px; }
+.mrow__dots { flex: 1; min-width: 16px; border-bottom: 2px dotted currentColor; opacity: .35; }
+.mrow__price { font-family: var(--serif); font-weight: 600; font-size: 18px; white-space: nowrap; }
+.mrow__en { font-size: 14px; margin-top: 3px; opacity: .72; }
+.mrow .lent { margin-left: 2px; }
+
+/* C — classic menu card, everything at once */
+.mc-card { position: relative; max-width: 1060px; margin: 0 auto; background: #f7f2e9; color: var(--ink); padding: 14px; box-shadow: 0 34px 70px rgba(0,0,0,.35); }
+.mc-in { border: 1.5px solid var(--oak); outline: 1.5px dotted var(--oak); outline-offset: -10px; padding: 50px 56px 40px; }
+.mc-logo { width: 250px; margin: 0 auto 8px; }
+.mc-cols { column-count: 2; column-gap: 64px; margin-top: 30px; }
+.mc-cat { break-inside: avoid; margin-bottom: 28px; }
+.mc-cat h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-family: var(--serif); font-weight: 500; font-size: 24px; color: var(--green-2); }
+.mc-cat h3 img { width: 18px; height: auto; }
+.mc-cat .note { margin: 0 0 4px; font-size: 13px; font-style: italic; color: var(--muted); }
+.mc-cat .mrow { padding: 7px 0; }
+.mc-cat .mrow__name { font-size: 18px; }
+.mc-cat .mrow__price { font-size: 16px; color: var(--oak-text); }
+.mc-cat .mrow__en { font-size: 13px; }
+.mc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 12px; padding-top: 18px; border-top: 1.5px dotted var(--dots); font-size: 13px; color: var(--muted); }
+.mc-foot .pill { height: 44px; padding: 0 22px; font-size: 14px; }
+
+@media (max-width: 980px) { .mc-cols { column-count: 1; } .mc-in { padding: 34px 22px; } }

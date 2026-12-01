@@ -1,0 +1,46 @@
+/* Section 5 — reviews as order slips hanging on the kitchen rail */
+.reviews-rail { position: relative; overflow: hidden; padding: 120px 0 130px; color: var(--cream-2);
+  background: radial-gradient(ellipse 80% 70% at 50% 40%, #3b4c30 0%, #33422a 55%, #27331f 100%); }
+.reviews-rail .shell { position: relative; z-index: 1; }
+.reviews-rail .section-title { margin-bottom: 0; }
+
+.rail-wrap { position: relative; max-width: 1180px; margin: 64px auto 0; }
+.rail { position: relative; z-index: 2; height: 16px; margin: 0 10px; border-radius: 8px;
+  background: linear-gradient(#ecE9e2, #bdb8ae 45%, #8f8a81 55%, #cbc7be); box-shadow: 0 6px 12px rgba(0,0,0,.35); }
+.rail i { position: absolute; top: 3px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #888); }
+.rail i:first-child { left: 10px; } .rail i:last-child { right: 10px; }
+
+.slips { display: flex; justify-content: center; align-items: flex-start; gap: 22px; margin-top: -8px; padding-bottom: 20px; }
+.slip { position: relative; flex: none; margin: 0; width: 210px; padding: 22px 18px 20px; background: #fbf8f1; color: var(--ink); text-align: left;
+  transform-origin: 50% 0; transform: rotate(var(--r, 0deg)); box-shadow: 0 14px 22px rgba(0,0,0,.28);
+  font-family: "Courier New", ui-monospace, monospace; font-size: 12px; }
+.slip::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M0 0 L6 8 L12 0Z' fill='%23fbf8f1'/></svg>") 0 0 / 12px 8px repeat-x; }
+.slip:hover { animation: sway 1.4s ease-in-out; }
+@keyframes sway { 0% { transform: rotate(var(--r)); } 25% { transform: rotate(calc(var(--r) + 4deg)); } 55% { transform: rotate(calc(var(--r) - 3deg)); } 80% { transform: rotate(calc(var(--r) + 1.5deg)); } 100% { transform: rotate(var(--r)); } }
+/* slips are "hung" one by one when the section comes into view */
+.js .slip { opacity: 0; transform: translateY(-40px) rotate(0deg); }
+.slips.in .slip { animation: hang 1.1s cubic-bezier(.3,1.4,.5,1) forwards; animation-delay: calc(var(--i) * .14s); }
+.slips.hung .slip { opacity: 1; transform: rotate(var(--r)); animation: none; }
+.slips.hung .slip:hover { animation: sway 1.4s ease-in-out; }
+@keyframes hang { 0% { opacity: 0; transform: translateY(-40px) rotate(0deg); } 40% { opacity: 1; } 70% { transform: translateY(0) rotate(calc(var(--r) * -1)); } 100% { opacity: 1; transform: rotate(var(--r)); } }
+
+.slip__head { display: flex; justify-content: space-between; letter-spacing: .06em; text-transform: uppercase; color: #6a625a; }
+.slip__rule { border: 0; border-top: 1.5px dashed #b7ada0; margin: 10px 0 12px; }
+.slip__text { margin: 0; quotes: none; font-family: "Mynerve", var(--serif); font-size: 19px; line-height: 1.25; color: #2f3c6b; }
+.slip__by { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #6a625a; text-transform: uppercase; letter-spacing: .06em; }
+.slip__stars { color: var(--oak); letter-spacing: 2px; font-size: 14px; white-space: nowrap; }
+.slip--total { background: #fffdf8; text-align: center; }
+.slip--total .slip__big { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--green-2); margin: 6px 0 4px; }
+.slip--total a { display: inline-block; margin-top: 12px; padding: 9px 16px; border-radius: 99px; background: var(--gold); color: var(--ink); text-decoration: none; font-family: var(--sans); font-weight: 600; font-size: 12px; transition: background-color .2s; }
+.slip--total a:hover { background: #ecd3a6; }
+
+/* narrower screens: the rail scrolls sideways, slips stay in one row */
+@media (max-width: 1240px) {
+  .rail-wrap { margin-left: -24px; margin-right: -24px; }
+  .slips { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 24px 34px; scrollbar-width: none; }
+  .slips::-webkit-scrollbar { display: none; }
+  .slip { scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .js .slip { opacity: 1; transform: rotate(var(--r)); } .slips.in .slip, .slip:hover { animation: none; } }
+@media (max-width: 700px) { .reviews-rail { padding: 90px 0 70px; } .rail-wrap { margin-top: 44px; } }

@@ -1,0 +1,29 @@
+/* Sections 2 + 3 hang on one continuous stone wall (the restaurant's own) */
+.stone-wall { position: relative;
+  background:
+    linear-gradient(0deg, #f3ede2 0, rgba(243,237,226,.6) 70px, rgba(243,237,226,0) 180px),
+    radial-gradient(ellipse 30% 900px at 22% 0%, rgba(255,226,170,.30), transparent 72%),
+    radial-gradient(ellipse 30% 900px at 78% 0%, rgba(255,226,170,.26), transparent 72%),
+    url(/images/stone-texture-soft.jpg) 0 0 / 627px repeat,
+    #e3dccf; }
+.stone-wall .board { box-shadow: 0 40px 70px rgba(70,52,30,.32), 0 8px 18px rgba(70,52,30,.18), inset 0 2px 0 rgba(255,255,255,.25), inset 0 -3px 0 rgba(0,0,0,.25); }
+#about { padding-bottom: 40px; }
+#today { padding-top: 40px; }
+
+/* C — the black metal frames from the stone wall */
+.wf-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 60px; }
+.wf { outline: none; cursor: default; }
+.wf__frame { position: relative; aspect-ratio: 1 / 1; border: 5px solid #1e1d1b; display: grid; place-items: center; overflow: hidden; background: rgba(255,255,255,.12); box-shadow: 0 10px 24px rgba(40,30,20,.18); }
+.wf__word { position: relative; z-index: 2; font-family: "Mansalva", var(--serif); font-size: clamp(2.6rem, 4.4vw, 3.8rem); color: #1e1d1b; transform: rotate(-4deg); transition: color .45s, transform .45s; }
+.wf__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .55s, transform 1s; }
+.wf__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,16,.1), rgba(20,18,16,.55)); opacity: 0; transition: opacity .55s; }
+.wf:hover .wf__img, .wf:focus .wf__img { opacity: 1; transform: none; }
+.wf:hover .wf__frame::after, .wf:focus .wf__frame::after { opacity: 1; }
+.wf:hover .wf__word, .wf:focus .wf__word { color: #f4efe6; transform: rotate(-4deg) translateY(-8px); }
+.wf p { margin: 18px 6px 0; font-size: 15px; line-height: 1.6; color: var(--muted); text-align: center; }
+.s3c__values { list-style: none; margin: 70px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 40px; font-family: var(--serif); font-size: 19px; }
+.s3c__values li { display: flex; align-items: center; gap: 10px; }
+.s3c__values img { width: 18px; height: auto; }
+
+
+@media (max-width: 900px) { .wf-row { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; } }
